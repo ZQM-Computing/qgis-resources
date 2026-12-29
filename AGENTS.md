@@ -4,7 +4,7 @@
 - Repository: `ZQM-Computing/qgis-resources`
 - Brand context: ZQM Computing; verify actual ownership for shared or legacy components.
 - Visibility at installation: public.
-- Repository role: ZQM Computing repository. Establish its actual purpose and canonical ownership from README, source tree, ADRs, and current consumers before changing behavior or interfaces.
+- Repository role: Public QGIS/PyQGIS resource library: expressions, console utilities, Processing scripts, QML styles, QField workflows, dataset QA, and reproducible GIS automation; QGIS runtime execution is required for runtime-dependent examples.
 
 ## Institutional context
 This is a public repository: include only approved public information. Do not copy private institutional records, client data, internal architecture, private endpoints, or operational details here. Request authorized context from the owner if nonpublic decisions are needed.
@@ -25,3 +25,8 @@ This is a public repository: include only approved public information. Do not co
 - Confirm scope and behavior from current source, not the repository name alone.
 - Update docs/provenance when interfaces, schemas, datasets, procedures, or public claims change.
 - Report outcome, evidence, blockers, and next action.
+
+## Repository-specific operating boundaries
+- Preserve each resource's QGIS/PyQGIS version, runtime, CRS/SRID, units, input/output, and limitations. Static CI or Python syntax checks do not substitute for execution in the supported QGIS runtime.
+- Keep synthetic fixtures labelled and isolated; do not present them as observed geography. Check source rights and privacy before adding datasets, screenshots, or sample project files.
+- This is a public repository: include only public-safe material; do not copy Project Volusia, CARTO assessment, client, private endpoint, or internal infrastructure content.
