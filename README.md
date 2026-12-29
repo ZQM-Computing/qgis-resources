@@ -15,9 +15,11 @@
 
 [![Validate resources](https://github.com/ZQM-Computing/qgis-resources/actions/workflows/ci.yml/badge.svg)](https://github.com/ZQM-Computing/qgis-resources/actions)
 
+## Purpose and scope
+
 A practical **QGIS and PyQGIS resource library** for GIS analysts and geospatial developers: QGIS expressions, Python Console utilities, Processing scripts, QML map styles, QField field-collection workflows, raster/vector dataset QA, and reproducible GIS automation. Each resource should identify its runtime, coordinate reference system (CRS) assumptions, inputs, outputs, and limitations; static CI checks do not replace execution inside the supported QGIS runtime.
 
-## Repository role and status
+## Status
 
 **Status:** Active, public.
 
@@ -42,7 +44,7 @@ The roadmap prioritizes trustworthy runtime validation, a read-only dataset inve
 | Engineering plan | Prioritized product roadmap and geospatial workflow contracts | [docs/PRODUCT_ROADMAP.md](docs/PRODUCT_ROADMAP.md) and [docs/WORKFLOW_CONTRACTS.md](docs/WORKFLOW_CONTRACTS.md) |
 | QGIS plugin | Processing provider with batch-buffer tool | [zqm_geospatial_tools/](zqm_geospatial_tools/) |
 
-## Quick start
+## Quickstart
 
 - **Expressions:** use [expressions/README.md](expressions/README.md); verify layer CRS and field names before using measurement expressions.
 - **PyQGIS:** run scripts from the QGIS Python Console after reviewing configuration constants.
@@ -93,11 +95,11 @@ not a field wetland delineation, jurisdictional determination, Phase I ESA,
 survey, professional certification or permit approval. Source/retrieval
 records and uncertainty flags are mandatory before any real-world use.
 
-## Coordinate reference system policy
+## Coordinate reference systems and spatial semantics
 
 Coordinate transformations change coordinates; CRS assignment does not. Area, distance, and buffer values use the relevant geometry or algorithm units. Do not assume degrees are metres or that EPSG:3857 is suitable for measurement. Select a local or regional projected CRS appropriate to the study area and state the choice in analysis outputs. EPSG:4326 is used for interchange examples, not as a universal measurement CRS.
 
-## Validation levels
+## Validation
 
 Use [workflow contracts and test strategy](docs/WORKFLOW_CONTRACTS.md) when adding or changing a tool. Use [the product roadmap](docs/PRODUCT_ROADMAP.md) to prioritize work; do not add snippets solely to increase repository size.
 
