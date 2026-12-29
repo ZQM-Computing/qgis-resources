@@ -105,6 +105,35 @@ Use [workflow contracts and test strategy](docs/WORKFLOW_CONTRACTS.md) when addi
 - **Unit tests:** repository contracts and deterministic checks that do not require QGIS.
 - **QGIS runtime:** the QGIS-enabled workflow executes the expression and synthetic examples, checks file-backed vector/join/CRS/batch patterns, runs clip/reproject, loads existing QML styles, and exercises the packaged batch-buffer algorithm. It also runs synthetic dataset-QA, parcel-atlas, utility-corridor proximity, source-gated polygon-overlap, quarantined NWI-topology, and DEM reprojection/clip/slope checks. These fixtures validate bounded code paths, not real-world environmental determinations or representative client datasets. Representative-data validation and a successful exact-head CI run remain outstanding. GUI-driven plugin interactions require manual checks. A green static workflow does not imply complete production validation.
 
+## Prerequisites
+
+- QGIS with its matching Python/PyQGIS bindings for console scripts, Processing algorithms, and the plugin. A generic Python environment without QGIS bindings is not sufficient for QGIS-dependent examples.
+- Python 3.12 is used by the documentation/content CI workflow; that workflow installs pytest and checks documentation, resource contracts, Python syntax, notebooks, and QML.
+- Runtime validation uses an installed QGIS environment on the self-hosted Linux runner. See `.github/workflows/qgis-runtime.yml`; this workflow's environment is not a universal QGIS version guarantee.
+
+## Data provenance and licensing
+
+Examples and integration fixtures use synthetic data where documented. Synthetic runtime checks demonstrate bounded code paths; they are not environmental determinations, parcel-level facts, representative client-data validation, or permission to use third-party data. Review the provenance, terms, source dates, and intended use of any external dataset independently. Repository code is MIT-licensed as stated in [LICENSE](LICENSE); upstream software and data retain their own licenses and terms.
+
+## Performance and operational limits
+
+The repository is a resource library, not a hosted GIS service or performance guarantee. Runtime and memory depend on QGIS, GDAL, provider, data size, geometry complexity, and hardware. Static checks and synthetic fixtures do not establish scale behavior on representative production datasets. GUI-driven plugin interactions and broader representative-data validation remain separate review tasks.
+
+## Security
+
+Treat project files, layer paths, credentials, private datasets, and field-collected personal information as sensitive. Review scripts and configuration constants before running them; prefer read-only inputs and explicit output locations. Do not commit credentials, private datasets, or identifiable field records. Report vulnerabilities through [SECURITY.md](SECURITY.md), not a public issue.
+
+## Relationships
+
+- **Documentation and pattern references:** the related PostGIS, GeoPandas, GDAL, and OGC API repositories are independently maintained resources; links do not imply a shared runtime or deployment dependency.
+- **Workflow contracts:** [docs/WORKFLOW_CONTRACTS.md](docs/WORKFLOW_CONTRACTS.md) defines input/output safety, CRS/units, overwrite behavior, cancellation, and cleanup expectations.
+- **Portfolio index:** [geospatial-cookbooks](https://github.com/ZQM-Computing/geospatial-cookbooks) is the umbrella documentation index.
+
+## Maintenance
+
+Maintained by ZQM Computing. The [product roadmap](docs/PRODUCT_ROADMAP.md) and workflow contracts define intended scope and acceptance boundaries. Current exact-head CI runs are the source of truth for automated validation; historical QGIS runtime results in this README do not establish that later commits passed. Revalidate against the QGIS version and data providers used in the target environment.
+
+
 ## Contributing
 
 See [CONTRIBUTING.md](CONTRIBUTING.md). Contributions should include tool versions, synthetic test data where possible, expected outputs, and documented CRS and boundary assumptions.
