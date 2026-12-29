@@ -15,6 +15,7 @@
 
 [![Validate resources](https://github.com/ZQM-Computing/qgis-resources/actions/workflows/ci.yml/badge.svg)](https://github.com/ZQM-Computing/qgis-resources/actions)
 
+
 ## Purpose and scope
 
 A practical **QGIS and PyQGIS resource library** for GIS analysts and geospatial developers: QGIS expressions, Python Console utilities, Processing scripts, QML map styles, QField field-collection workflows, raster/vector dataset QA, and reproducible GIS automation. Each resource should identify its runtime, coordinate reference system (CRS) assumptions, inputs, outputs, and limitations; static CI checks do not replace execution inside the supported QGIS runtime.
@@ -25,11 +26,30 @@ A practical **QGIS and PyQGIS resource library** for GIS analysts and geospatial
 
 This repository is the QGIS-specific part of the ZQM Computing geospatial portfolio. Examples use synthetic data where practical. Scripts intended for the QGIS Python Console or a QGIS Python environment are labelled accordingly. Static CI checks do not substitute for executing algorithms inside QGIS.
 
-## What we are building
+## Prerequisites
+
+- QGIS with its matching Python/PyQGIS bindings for console scripts, Processing algorithms, and the plugin. A generic Python environment without QGIS bindings is not sufficient for QGIS-dependent examples.
+- Python 3.12 is used by the documentation/content CI workflow; that workflow installs pytest and checks documentation, resource contracts, Python syntax, notebooks, and QML.
+- Runtime validation uses an installed QGIS environment on the self-hosted Linux runner. See `.github/workflows/qgis-runtime.yml`; this workflow's environment is not a universal QGIS version guarantee.
+
+## Quickstart
+
+- **Expressions:** use [expressions/README.md](expressions/README.md); verify layer CRS and field names before using measurement expressions.
+- **PyQGIS:** run scripts from the QGIS Python Console after reviewing configuration constants.
+- **Processing script:** add [patterns/clip_and_reproject.py](patterns/clip_and_reproject.py) through Processing Toolbox → Scripts → Add Script from File.
+- **Styles:** load .qml files through Layer Properties → Symbology → Style → Load Style. These are starting styles, not validated thematic classification schemes.
+- **Dataset inventory and QA:** see [docs/DATASET_QA.md](docs/DATASET_QA.md). The initial CLI reads supported datasets through GDAL/OGR and writes JSON plus optional Markdown reports; it does not modify inputs. A synthetic GeoPackage/GeoTIFF integration test and a separate synthetic DEM reprojection/clip/slope test are wired into the QGIS runtime workflow. Coverage includes semantic CRS equivalence, safe repeat audits, invalid/empty mask rejection, and source immutability. These synthetic runtime tests passed on QGIS 3.40.15 at commit `4d1b5c7` on October 31, 2026; later changes require fresh exact-head results.
+- **Examples:** see [examples/](examples/). QGIS-dependent examples must run in a QGIS Python environment with Processing initialized.
+- **ZQM Geospatial Tools plugin:** see [zqm_geospatial_tools/README.md](zqm_geospatial_tools/README.md) for installation. The initial Processing tool buffers selected vector layers into separate GeoPackages.
+- **Notebooks:** notebooks require a Python kernel with QGIS bindings available; they will not run in a generic Python kernel without QGIS.
+
+## Examples / Patterns
+
+### What we are building
 
 The roadmap prioritizes trustworthy runtime validation, a read-only dataset inventory/QA report, a reproducible preparation workflow, focused Processing algorithms, and one end-to-end synthetic reference project. See the [product roadmap](docs/PRODUCT_ROADMAP.md) for priorities and exit criteria and the [workflow contracts](docs/WORKFLOW_CONTRACTS.md) for input/output safety, spatial semantics, and test expectations. These documents describe intended direction; they do not imply every planned capability is implemented.
 
-## What's inside
+### What's inside
 
 | Resource | What you get | Folder |
 |---|---|---|
@@ -44,18 +64,7 @@ The roadmap prioritizes trustworthy runtime validation, a read-only dataset inve
 | Engineering plan | Prioritized product roadmap and geospatial workflow contracts | [docs/PRODUCT_ROADMAP.md](docs/PRODUCT_ROADMAP.md) and [docs/WORKFLOW_CONTRACTS.md](docs/WORKFLOW_CONTRACTS.md) |
 | QGIS plugin | Processing provider with batch-buffer tool | [zqm_geospatial_tools/](zqm_geospatial_tools/) |
 
-## Quickstart
-
-- **Expressions:** use [expressions/README.md](expressions/README.md); verify layer CRS and field names before using measurement expressions.
-- **PyQGIS:** run scripts from the QGIS Python Console after reviewing configuration constants.
-- **Processing script:** add [patterns/clip_and_reproject.py](patterns/clip_and_reproject.py) through Processing Toolbox → Scripts → Add Script from File.
-- **Styles:** load .qml files through Layer Properties → Symbology → Style → Load Style. These are starting styles, not validated thematic classification schemes.
-- **Dataset inventory and QA:** see [docs/DATASET_QA.md](docs/DATASET_QA.md). The initial CLI reads supported datasets through GDAL/OGR and writes JSON plus optional Markdown reports; it does not modify inputs. A synthetic GeoPackage/GeoTIFF integration test and a separate synthetic DEM reprojection/clip/slope test are wired into the QGIS runtime workflow. Coverage includes semantic CRS equivalence, safe repeat audits, invalid/empty mask rejection, and source immutability. These synthetic runtime tests passed on QGIS 3.40.15 at commit `4d1b5c7` on October 31, 2026; later changes require fresh exact-head results.
-- **Examples:** see [examples/](examples/). QGIS-dependent examples must run in a QGIS Python environment with Processing initialized.
-- **ZQM Geospatial Tools plugin:** see [zqm_geospatial_tools/README.md](zqm_geospatial_tools/README.md) for installation. The initial Processing tool buffers selected vector layers into separate GeoPackages.
-- **Notebooks:** notebooks require a Python kernel with QGIS bindings available; they will not run in a generic Python kernel without QGIS.
-
-## Verified runtime scope
+### Verified runtime scope
 
 The [October 31, 2026 QGIS runtime run](https://github.com/ZQM-Computing/qgis-resources/actions/runs/41242191186)
 passed on commit `4d1b5c72dc811d8c1a8325a544f888ad102b8242`
@@ -68,7 +77,7 @@ not a certification for Windows, other QGIS versions, or production client
 datasets. See the
 [dataset QA guide](docs/DATASET_QA.md) for tested output and report-write safety.
 
-## Reviewable GIS figure-set handoff (synthetic)
+### Reviewable GIS figure-set handoff (synthetic)
 
 Environmental consultants and engineering teams can inspect the
 [buyer-readable two-parcel handoff example](exhibit-production/BUYER_HANDOFF_SAMPLE.md),
@@ -81,7 +90,7 @@ generated PDF downloadable from GitHub, a fixed rate, an accepted bid or
 professional/regulatory approval. The linked QGIS workflow gives the
 reproduction steps and tested output contract.
 
-## Rank 1 environmental GIS exhibit QA (synthetic)
+### Rank 1 environmental GIS exhibit QA (synthetic)
 
 [Exhibit production review notes](docs/RANK1_EXHIBIT_PRODUCTION.md) describe
 how an environmental consultant could review synthetic PostGIS/GeoPandas
@@ -95,11 +104,9 @@ not a field wetland delineation, jurisdictional determination, Phase I ESA,
 survey, professional certification or permit approval. Source/retrieval
 records and uncertainty flags are mandatory before any real-world use.
 
-## Coordinate reference systems and spatial semantics
-
-Coordinate transformations change coordinates; CRS assignment does not. Area, distance, and buffer values use the relevant geometry or algorithm units. Do not assume degrees are metres or that EPSG:3857 is suitable for measurement. Select a local or regional projected CRS appropriate to the study area and state the choice in analysis outputs. EPSG:4326 is used for interchange examples, not as a universal measurement CRS.
-
 ## Validation
+
+### Validation
 
 Use [workflow contracts and test strategy](docs/WORKFLOW_CONTRACTS.md) when adding or changing a tool. Use [the product roadmap](docs/PRODUCT_ROADMAP.md) to prioritize work; do not add snippets solely to increase repository size.
 
@@ -107,11 +114,9 @@ Use [workflow contracts and test strategy](docs/WORKFLOW_CONTRACTS.md) when addi
 - **Unit tests:** repository contracts and deterministic checks that do not require QGIS.
 - **QGIS runtime:** the QGIS-enabled workflow executes the expression and synthetic examples, checks file-backed vector/join/CRS/batch patterns, runs clip/reproject, loads existing QML styles, and exercises the packaged batch-buffer algorithm. It also runs synthetic dataset-QA, parcel-atlas, utility-corridor proximity, source-gated polygon-overlap, quarantined NWI-topology, and DEM reprojection/clip/slope checks. These fixtures validate bounded code paths, not real-world environmental determinations or representative client datasets. Representative-data validation and a successful exact-head CI run remain outstanding. GUI-driven plugin interactions require manual checks. A green static workflow does not imply complete production validation.
 
-## Prerequisites
+## Coordinate reference systems and spatial semantics
 
-- QGIS with its matching Python/PyQGIS bindings for console scripts, Processing algorithms, and the plugin. A generic Python environment without QGIS bindings is not sufficient for QGIS-dependent examples.
-- Python 3.12 is used by the documentation/content CI workflow; that workflow installs pytest and checks documentation, resource contracts, Python syntax, notebooks, and QML.
-- Runtime validation uses an installed QGIS environment on the self-hosted Linux runner. See `.github/workflows/qgis-runtime.yml`; this workflow's environment is not a universal QGIS version guarantee.
+Coordinate transformations change coordinates; CRS assignment does not. Area, distance, and buffer values use the relevant geometry or algorithm units. Do not assume degrees are metres or that EPSG:3857 is suitable for measurement. Select a local or regional projected CRS appropriate to the study area and state the choice in analysis outputs. EPSG:4326 is used for interchange examples, not as a universal measurement CRS.
 
 ## Data provenance and licensing
 
@@ -127,20 +132,13 @@ Treat project files, layer paths, credentials, private datasets, and field-colle
 
 ## Relationships
 
+### Relationships
+
 - **Documentation and pattern references:** the related PostGIS, GeoPandas, GDAL, and OGC API repositories are independently maintained resources; links do not imply a shared runtime or deployment dependency.
 - **Workflow contracts:** [docs/WORKFLOW_CONTRACTS.md](docs/WORKFLOW_CONTRACTS.md) defines input/output safety, CRS/units, overwrite behavior, cancellation, and cleanup expectations.
 - **Portfolio index:** [geospatial-cookbooks](https://github.com/ZQM-Computing/geospatial-cookbooks) is the umbrella documentation index.
 
-## Maintenance
-
-Maintained by ZQM Computing. The [product roadmap](docs/PRODUCT_ROADMAP.md) and workflow contracts define intended scope and acceptance boundaries. Current exact-head CI runs are the source of truth for automated validation; historical QGIS runtime results in this README do not establish that later commits passed. Revalidate against the QGIS version and data providers used in the target environment.
-
-
-## Contributing
-
-See [CONTRIBUTING.md](CONTRIBUTING.md). Contributions should include tool versions, synthetic test data where possible, expected outputs, and documented CRS and boundary assumptions.
-
-## Related geospatial repositories
+### Related geospatial repositories
 
 - [geospatial-cookbooks](https://github.com/ZQM-Computing/geospatial-cookbooks) — umbrella index.
 - [postgis-cookbook](https://github.com/ZQM-Computing/postgis-cookbook) — spatial SQL and PostGIS.
@@ -149,6 +147,16 @@ See [CONTRIBUTING.md](CONTRIBUTING.md). Contributions should include tool versio
 - [geospatial-api-reference](https://github.com/ZQM-Computing/geospatial-api-reference) — OGC API Features reference implementation.
 
 For shared documentation conventions, see the [geospatial-cookbooks documentation standard](https://github.com/ZQM-Computing/geospatial-cookbooks/blob/main/docs/repository-documentation-standard.md).
+
+## Maintenance
+
+### Maintenance
+
+Maintained by ZQM Computing. The [product roadmap](docs/PRODUCT_ROADMAP.md) and workflow contracts define intended scope and acceptance boundaries. Current exact-head CI runs are the source of truth for automated validation; historical QGIS runtime results in this README do not establish that later commits passed. Revalidate against the QGIS version and data providers used in the target environment.
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md). Contributions should include tool versions, synthetic test data where possible, expected outputs, and documented CRS and boundary assumptions.
 
 ## License
 
