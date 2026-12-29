@@ -59,8 +59,11 @@ The [October 31, 2026 QGIS runtime run](https://github.com/ZQM-Computing/qgis-re
 passed on commit `4d1b5c72dc811d8c1a8325a544f888ad102b8242`
 with QGIS 3.40.15 installed on a Linux runner. It exercised the plugin,
 read-only vector/raster QA, and synthetic DEM reprojection, clipping and slope
-outputs. This is version-specific test evidence, not a certification for
-Windows, other QGIS versions, or production client datasets. See the
+outputs. The current runtime workflow includes additional synthetic parcel-atlas
+and screening checks, but this historical run does not prove those later checks
+passed on the current `main` head. This is version- and commit-specific evidence,
+not a certification for Windows, other QGIS versions, or production client
+datasets. See the
 [dataset QA guide](docs/DATASET_QA.md) for tested output and report-write safety.
 
 ## Reviewable GIS figure-set handoff (synthetic)
@@ -100,7 +103,7 @@ Use [workflow contracts and test strategy](docs/WORKFLOW_CONTRACTS.md) when addi
 
 - **Static checks:** Python syntax, notebook structure and cell parsing, QML structure, empty/placeholder implementation checks, existing-script contracts, and internal Markdown links.
 - **Unit tests:** repository contracts and deterministic checks that do not require QGIS.
-- **QGIS runtime:** the QGIS-enabled workflow executes the expression and synthetic examples, checks file-backed vector/join/CRS/batch patterns, runs clip/reproject, loads existing QML styles, and exercises the packaged batch-buffer algorithm. Raster processing has strengthened output/CRS/dimension checks and a synthetic DEM integration test wired into QGIS CI; representative-data validation and a successful exact-head CI run remain outstanding. GUI-driven plugin interactions require manual checks. A green static workflow does not imply complete production validation.
+- **QGIS runtime:** the QGIS-enabled workflow executes the expression and synthetic examples, checks file-backed vector/join/CRS/batch patterns, runs clip/reproject, loads existing QML styles, and exercises the packaged batch-buffer algorithm. It also runs synthetic dataset-QA, parcel-atlas, utility-corridor proximity, source-gated polygon-overlap, quarantined NWI-topology, and DEM reprojection/clip/slope checks. These fixtures validate bounded code paths, not real-world environmental determinations or representative client datasets. Representative-data validation and a successful exact-head CI run remain outstanding. GUI-driven plugin interactions require manual checks. A green static workflow does not imply complete production validation.
 
 ## Contributing
 
