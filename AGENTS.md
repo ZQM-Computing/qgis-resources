@@ -1,15 +1,18 @@
 # AGENTS.md — ZQM-Computing/qgis-resources
 
 ## Identity
+
 - Repository: `ZQM-Computing/qgis-resources`
 - Brand context: ZQM Computing; verify actual ownership for shared or legacy components.
 - Visibility at installation: public.
 - Repository role: Public QGIS/PyQGIS resource library: expressions, console utilities, Processing scripts, QML styles, QField workflows, dataset QA, and reproducible GIS automation; QGIS runtime execution is required for runtime-dependent examples.
 
 ## Institutional context
+
 This is a public repository: include only approved public information. Do not copy private institutional records, client data, internal architecture, private endpoints, or operational details here. Request authorized context from the owner if nonpublic decisions are needed.
 
 ## Rules
+
 1. Read this file, README, contribution guidance, local instructions, and relevant source before changes. Stricter local instructions take precedence.
 2. Preserve disclaimers, privacy/licensing notices, synthetic-data labels, evidence limitations, and statements of what the system does not prove.
 3. Do not invent capabilities, metrics, provenance, test results, production readiness, live hosting, scheduled events, checkout, fulfillment, or deployment state.
@@ -22,11 +25,13 @@ This is a public repository: include only approved public information. Do not co
 10. Keep Computing and Labs distinct. Cross-brand dependencies require explicit ownership, interface, and data-flow contracts.
 
 ## Acceptance
+
 - Confirm scope and behavior from current source, not the repository name alone.
 - Update docs/provenance when interfaces, schemas, datasets, procedures, or public claims change.
 - Report outcome, evidence, blockers, and next action.
 
 ## Repository-specific operating boundaries
+
 - Preserve each resource's QGIS/PyQGIS version, runtime, CRS/SRID, units, input/output, and limitations. Static CI or Python syntax checks do not substitute for execution in the supported QGIS runtime.
 - Keep synthetic fixtures labelled and isolated; do not present them as observed geography. Check source rights and privacy before adding datasets, screenshots, or sample project files.
 - This is a public repository: include only public-safe material; do not copy Project Volusia, CARTO assessment, client, private endpoint, or internal infrastructure content.

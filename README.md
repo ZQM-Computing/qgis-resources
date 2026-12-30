@@ -15,7 +15,6 @@
 
 [![Validate resources](https://github.com/ZQM-Computing/qgis-resources/actions/workflows/ci.yml/badge.svg)](https://github.com/ZQM-Computing/qgis-resources/actions)
 
-
 ## Purpose and scope
 
 A practical **QGIS and PyQGIS resource library** for GIS analysts and geospatial developers: QGIS expressions, Python Console utilities, Processing scripts, QML map styles, QField field-collection workflows, raster/vector dataset QA, and reproducible GIS automation. Each resource should identify its runtime, coordinate reference system (CRS) assumptions, inputs, outputs, and limitations; static CI checks do not replace execution inside the supported QGIS runtime.
@@ -110,9 +109,9 @@ records and uncertainty flags are mandatory before any real-world use.
 
 ## Validation
 
-### Validation
-
 Use [workflow contracts and test strategy](docs/WORKFLOW_CONTRACTS.md) when adding or changing a tool. Use [the product roadmap](docs/PRODUCT_ROADMAP.md) to prioritize work; do not add snippets solely to increase repository size.
+
+Validation levels, from lightest to strongest:
 
 - **Static checks:** Python syntax, notebook structure and cell parsing, QML structure, empty/placeholder implementation checks, existing-script contracts, and internal Markdown links.
 - **Unit tests:** repository contracts and deterministic checks that do not require QGIS.
@@ -120,7 +119,7 @@ Use [workflow contracts and test strategy](docs/WORKFLOW_CONTRACTS.md) when addi
 
 ## Coordinate reference systems and spatial semantics
 
-Coordinate transformations change coordinates; CRS assignment does not. Area, distance, and buffer values use the relevant geometry or algorithm units. Do not assume degrees are metres or that EPSG:3857 is suitable for measurement. Select a local or regional projected CRS appropriate to the study area and state the choice in analysis outputs. EPSG:4326 is used for interchange examples, not as a universal measurement CRS.
+Coordinate reference system policy: coordinate transformations change coordinates; CRS assignment does not. Area, distance, and buffer values use the relevant geometry or algorithm units. Do not assume degrees are metres or that EPSG:3857 is suitable for measurement. Select a local or regional projected CRS appropriate to the study area and state the choice in analysis outputs. EPSG:4326 is used for interchange examples, not as a universal measurement CRS.
 
 ## Data provenance and licensing
 
@@ -135,8 +134,6 @@ The repository is a resource library, not a hosted GIS service or performance gu
 Treat project files, layer paths, credentials, private datasets, and field-collected personal information as sensitive. Review scripts and configuration constants before running them; prefer read-only inputs and explicit output locations. Do not commit credentials, private datasets, or identifiable field records. Report vulnerabilities through [SECURITY.md](SECURITY.md), not a public issue.
 
 ## Relationships
-
-### Relationships
 
 - **Documentation and pattern references:** the related PostGIS, GeoPandas, GDAL, and OGC API repositories are independently maintained resources; links do not imply a shared runtime or deployment dependency.
 - **Workflow contracts:** [docs/WORKFLOW_CONTRACTS.md](docs/WORKFLOW_CONTRACTS.md) defines input/output safety, CRS/units, overwrite behavior, cancellation, and cleanup expectations.
@@ -153,8 +150,6 @@ Treat project files, layer paths, credentials, private datasets, and field-colle
 For shared documentation conventions, see the [geospatial-cookbooks documentation standard](https://github.com/ZQM-Computing/geospatial-cookbooks/blob/main/docs/repository-documentation-standard.md).
 
 ## Maintenance
-
-### Maintenance
 
 Maintained by ZQM Computing. The [product roadmap](docs/PRODUCT_ROADMAP.md) and workflow contracts define intended scope and acceptance boundaries. Current exact-head CI runs are the source of truth for automated validation; historical QGIS runtime results in this README do not establish that later commits passed. Revalidate against the QGIS version and data providers used in the target environment.
 
