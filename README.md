@@ -111,13 +111,15 @@ records and uncertainty flags are mandatory before any real-world use.
 
 Use [workflow contracts and test strategy](docs/WORKFLOW_CONTRACTS.md) when adding or changing a tool. Use [the product roadmap](docs/PRODUCT_ROADMAP.md) to prioritize work; do not add snippets solely to increase repository size.
 
+Validation levels, from lightest to strongest:
+
 - **Static checks:** Python syntax, notebook structure and cell parsing, QML structure, empty/placeholder implementation checks, existing-script contracts, and internal Markdown links.
 - **Unit tests:** repository contracts and deterministic checks that do not require QGIS.
 - **QGIS runtime:** the QGIS-enabled workflow executes the expression and synthetic examples, checks file-backed vector/join/CRS/batch patterns, runs clip/reproject, loads existing QML styles, and exercises the packaged batch-buffer algorithm. It also runs synthetic dataset-QA, parcel-atlas, utility-corridor proximity, source-gated polygon-overlap, quarantined NWI-topology, and DEM reprojection/clip/slope checks. These fixtures validate bounded code paths, not real-world environmental determinations or representative client datasets. Representative-data validation and a successful exact-head CI run remain outstanding. GUI-driven plugin interactions require manual checks. A green static workflow does not imply complete production validation.
 
 ## Coordinate reference systems and spatial semantics
 
-Coordinate transformations change coordinates; CRS assignment does not. Area, distance, and buffer values use the relevant geometry or algorithm units. Do not assume degrees are metres or that EPSG:3857 is suitable for measurement. Select a local or regional projected CRS appropriate to the study area and state the choice in analysis outputs. EPSG:4326 is used for interchange examples, not as a universal measurement CRS.
+Coordinate reference system policy: coordinate transformations change coordinates; CRS assignment does not. Area, distance, and buffer values use the relevant geometry or algorithm units. Do not assume degrees are metres or that EPSG:3857 is suitable for measurement. Select a local or regional projected CRS appropriate to the study area and state the choice in analysis outputs. EPSG:4326 is used for interchange examples, not as a universal measurement CRS.
 
 ## Data provenance and licensing
 
