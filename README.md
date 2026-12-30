@@ -26,6 +26,10 @@ A practical **QGIS and PyQGIS resource library** for GIS analysts and geospatial
 
 This repository is the QGIS-specific part of the ZQM Computing geospatial portfolio. Examples use synthetic data where practical. Scripts intended for the QGIS Python Console or a QGIS Python environment are labelled accordingly. Static CI checks do not substitute for executing algorithms inside QGIS.
 
+## Installation
+
+See [docs/installation.md](docs/installation.md) for software setup, platform prerequisites, and verification boundaries.
+
 ## Prerequisites
 
 - QGIS with its matching Python/PyQGIS bindings for console scripts, Processing algorithms, and the plugin. A generic Python environment without QGIS bindings is not sufficient for QGIS-dependent examples.
